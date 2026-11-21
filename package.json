@@ -1,7 +1,7 @@
 {
-  "name": "chai-aur-backend",
+  "name": "youtweet-backend",
   "version": "1.0.0",
-  "description": "a backend with chai aur javascript",
+  "description": "REST API backend for a video-sharing and microblogging platform",
   "main": "index.js",
   "type": "module",
   "scripts": {

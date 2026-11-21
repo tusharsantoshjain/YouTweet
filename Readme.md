@@ -1,11 +1,19 @@
 # YouTweet - Backend
 
-* Devised a backend system tailored for multimedia engagement.
-* Enhanced user interaction with videos and tweets.
-* Executed Node.js and Express.js to handle multimedia contents. Integrated with MongoDB for scalable and robust data storage solution.
-* Incorporated technologies such as Multer, MongoDB aggregation pipelines, and Cloudinary to ensure seamless blob data access and storage, enhanced performance and reliability.
-* Employed OAuth2.0 authentication for secure user authentication and authorization leading to latency reduction in the process.
+REST API backend for a video-sharing and microblogging platform: users upload and watch videos, post tweets, comment, like, subscribe to channels and build playlists.
 
+## Features
+
+* **Authentication:** JWT access and refresh tokens sent in HTTP-only cookies, with passwords hashed by bcrypt.
+* **Media uploads:** Multer handles multipart uploads and Cloudinary stores videos, thumbnails, avatars and cover images.
+* **Data:** MongoDB with Mongoose; aggregation pipelines for channel profiles, watch history and the channel dashboard, and paginated video and tweet listings.
+* **Rate limiting:** express-rate-limit on every endpoint.
+* **Consistent responses:** shared `ApiError`, `ApiResponse` and `asyncHandler` utilities.
+* **9 modules:** users, videos, tweets, comments, likes, playlists, subscriptions, dashboard and health check, each with its own model, controller and routes.
+
+## Tech Stack
+
+Node.js, Express.js, MongoDB, Mongoose, Multer, Cloudinary, JSON Web Tokens, bcrypt, ESLint, Prettier
 
 ## Preview of APIs
 Some Screenshot of the API Response are given below:
@@ -30,7 +38,7 @@ Some Screenshot of the API Response are given below:
 Clone the project
 
 ```bash
-  git clone https://github.com/tusharjain24/YouTweet.git
+  git clone https://github.com/tusharsantoshjain/YouTweet.git
 ```
 
 Go to the project directory
@@ -50,9 +58,27 @@ Start the server
 ```bash
   npm run dev
 ```
+## Environment Variables
+
+Create a `.env` file in the project root with:
+
+```
+PORT=
+MONGODB_URI=
+CORS_ORIGIN=
+ACCESS_TOKEN_SECRET=
+ACCESS_TOKEN_EXPIRY=
+REFRESH_TOKEN_SECRET=
+REFRESH_TOKEN_EXPIRY=
+CLOUDINARY_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
 ## Additional Documentation
 - [Node.js](https://nodejs.org/docs/latest/api/) 
 - [Express.js](https://expressjs.com/) 
 - [Multer](https://www.npmjs.com/package/multer)
+- [JSON Web Tokens](https://www.npmjs.com/package/jsonwebtoken)
 - [MongoDB and mongoose](https://www.mongodb.com/docs/)
 - [Cloudinary](https://cloudinary.com/documentation)
