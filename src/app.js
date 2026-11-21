@@ -8,7 +8,7 @@ const app = express();
 
 const limit = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 10,
+  limit: 100,
   message: "Rate Limit Exceeded. Please try again in 15 minutes",
 });
 
